@@ -8,4 +8,4 @@ RUN pip3 install -r requirements.txt
 COPY . .
 
 EXPOSE 8000
-CMD ["python", "run.py"]
+CMD ["gunicorn", "run:app"]

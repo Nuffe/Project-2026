@@ -1,10 +1,10 @@
 services:
   web: 
     build: .
-    ports:
-      - '8000:8000'
     expose:
       - "8000"
+    command: gunicorn --workers 3 --bind 0.0.0.0:8000 run:app 
+    restart: unless-stopped
 
   nginx-proxy:
     image: nginx:1.19.7-alpine

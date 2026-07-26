@@ -6,3 +6,4 @@ crate.db
 crate.db-journal
 .env
 .venv
+.DS_Store

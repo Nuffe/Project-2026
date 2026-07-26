@@ -4,11 +4,16 @@ from flask import render_template
 from db import get_users
 from flask import  request
 from db import get_users
-
+from flask import redirect
 from flask_login import current_user
 
 
 bp = Blueprint('misc', __name__, url_prefix="/")
+
+
+@bp.route("/")
+def index():
+    return render_template("home.html")
 
 @bp.route("/hello")
 def hello_world():
