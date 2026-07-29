@@ -3,7 +3,6 @@ services:
     build: .
     expose:
       - "8000"
-    command: gunicorn --workers 3 --bind 0.0.0.0:8000 run:app 
     restart: unless-stopped
 
   nginx-proxy:
@@ -17,3 +16,9 @@ services:
       - "80:80"
     depends_on:
       - web
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    command: tunnel run
+    restart: unless-stopped
+    environment:
+      - TUNNEL_TOKEN=${TUNNEL_TOKEN}
