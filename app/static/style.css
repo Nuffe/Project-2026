@@ -1,0 +1,128 @@
+body {
+    font-family: Georgia, 'Times New Roman', 'Palatino Linotype', serif;
+    color: var(--text);
+    line-height: 1.75;
+    background-color: #f5f1e5;
+    margin: 0;
+}
+
+.header {
+    border-bottom: 2px solid #ccc;
+}
+
+.nav { /* Behöver göra dynamiskt sen */
+    margin-left: 500px;
+}
+
+.box {
+    flex: 1;
+    height: 280px;
+    color: black;
+}
+
+.hidden {
+    display: none;
+}
+
+.content {
+    display: flex;
+    gap: 40px;
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 60px 20px 0px 0px;
+    min-height: 500px;
+}
+
+.textblock {
+    flex: 1;
+    max-width: 500px;
+}
+
+.photobox {
+    flex: 0 0 200px;
+    width: 200px;
+    height: 200px;
+    background-color: #e0e0e0;
+    border-radius: 8px;
+}
+
+
+@media (max-width: 755px) {
+    .content {
+        flex-direction: column;
+        align-items: center;
+    }
+    .photobox {
+        order: -1;
+        flex: 0 0 auto;
+    }
+    .textblock {
+        max-width: 100%;
+        margin-left: 0;
+    }
+}
+
+
+
+.projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+    max-width: 850px;   
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.project-card {
+    background-color: #EAE5D9;
+    border-radius: 8px;
+    border: 1px solid #D5CEC0;          
+    overflow: hidden;             
+    box-shadow: 0 10px 0 rgba(90, 45, 214, 0.06);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-6px);  
+}
+
+.nr1:hover {
+    box-shadow: 0 16px 0 #324eeb45;  
+    border-color: #324eebcc; 
+    border-width: 2px;
+}
+
+.nr2:hover {
+    box-shadow: 0 16px 0 #09870445;  
+    border-color: #088704a8;
+    border-width: 2px;
+}
+
+.project-card img {
+    width: 100%;
+    height: 160px;
+    object-fit: fill;             
+    display: block;
+}
+
+.project-card .card-body {
+    padding: 16px;
+}
+
+.tags {
+    list-style: none;        
+    padding: 0;
+    margin: 12px 0;
+    display: flex;
+    flex-wrap: wrap;         
+    gap: 6px;
+}
+
+.tags li {
+    background-color: #bbe1ef;
+    color: #333;
+    font-size: 0.8rem;
+    padding: 3px 10px;
+    border-radius: 12px;      
+    white-space: nowrap;     
+}

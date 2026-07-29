@@ -7,15 +7,16 @@
     <script 
         src="{{ url_for('static', filename='script.js') }}">
     </script>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="stylesheet" href="static/style.css">
     
     <title>{% block title%} 🏠 <-- you are here {% endblock %}</title> 
     {% endblock %}
 </head>
 <body>
-    <header>
-        <nav>   
-            <a href="/inside"> Inside </a> 
+    <header class="header">
+        <nav class="nav">   
+            <a href="/inside" > Inside </a> 
             <a href="/about"> About </a>
             <a href="/home"> Home  </a> 
             <a href="#"> Profile </a> 
@@ -34,11 +35,55 @@
 
 
     {% block body %}
-    {% if person %}
-        <h1>Welcome home {{ person }} 🏠</h1>
-    {% else %}
-        <h1>Welcome to this House 🏠</h1>
-    {% endif %}
+    <main id="main_home" class="content">
+        <!-- Look into english and swedish versions-->
+        <div class="textblock box"> wmdaidiaowd aw djoaw doa ndaw audhaodhadhahw dad hawdh awd hawdja oidja wpd wmdaidiaowd aw djoaw doa ndaw audhaodhadhahw dad hawdh awd hawdja oidja wpd wmdaidiaowd aw djoaw doa ndaw audhaodhadhahw dad hawdh awd hawdja oidja wpd wmdaidiaowd aw djoaw doa ndaw audhaodhadhahw dad hawdh awd hawdja oidja wpd wmdaidiaowd aw djoaw doa ndaw audhaodhadhahw dad hawdh awd hawdja oidja wpd wmdaidiaowd aw djoaw doa ndaw audhaodhadhahw dad hawdh awd hawdja oidja wpd 
+            wmdaidiaowd aw djoaw doa ndaw audhaodhadhahw dad hawdh awd hawdja oidja wpd wmdaidiaowd aw djoaw doa ndaw audhaodhadhahw dad hawdh awd hawdja oidja wpd wmdaidiaowd aw djoaw doa ndaw audhaodhadhahw dad hawdh awd hawdja oidja wpd wmdaidiaowd aw djoaw doa ndaw audhaodhadhahw dad hawdh awd hawdja oidja wpd 
+            wmdaidiaowd aw djoaw doa ndaw audhaodhadhahw dad hawdh awd hawdja oidja wpd wmdaidiaowd aw djoaw doa ndaw audhaodhadhahw dad hawdh awd hawdja oidja wpd 
+        </div>
+        <div class="photobox box">
+            <img src="{{ url_for('static', filename='images/headshot-placeholder.png') }}"
+                width="200" height="200" alt="Image">
+        </div>
+    </main>
+
+
+<section class="projects">
+
+        <div class="project-card nr1">
+            <a href="/milkbox/" target="_blank" class="card-image-link">
+                <img src="{{ url_for('static', filename='images/MilkCrate.png') }}" alt="MILKBOX">
+            </a>
+            <div class="card-body">
+                <h3>Text Editor</h3>
+                <p>A terminal text editor with fast insert/delete.</p>
+                <ul class="tags">
+                    <li>Gap Buffer</li>
+                    <li>Doubly Linked List</li>
+                    <li>Python</li>
+                    <li>Javascript</li>
+                </ul>
+                <a href="https://github.com/Nuffe/Textbox" target="_blank">GitHub</a>
+            </div>
+        </div>
+
+        <div class="project-card nr2">
+            <a href="/home" target="_blank" class="card-image-link">
+                <img src="{{ url_for('static', filename='images/flaskSite.png') }}" alt="Flask">
+            </a>
+            <div class="card-body">
+                <h3>Flask website</h3>
+                <p>Website using Flask as hub to display projects</p>
+                <ul class="tags">
+                    <li>Flask</li>
+                    <li>Nginx</li>
+                    <li>Docker</li>
+                    <li>Cloudflare</li>
+                </ul>
+                <a href="https://github.com/Nuffe/Project-2026" target="_blank">GitHub</a>
+            </div>
+        </div>
+</section>
     {% endblock %}
 </body>
 </html>
