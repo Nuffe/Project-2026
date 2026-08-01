@@ -15,11 +15,8 @@
 </head>
 <body>
     <header class="header">
-        <nav class="nav">   
-            <a href="/inside" > Inside </a> 
-            <a href="/about"> About </a>
-            <a href="/home"> Home  </a> 
-            <a href="#"> Profile </a> 
+        <nav class="nav">            
+             <button> Projects</button>
             {% if current_user.is_authenticated %}
                 <a href="/auth/logout">Logout</a>
                 {% if current_user.role == "Admin" %}
@@ -29,7 +26,7 @@
             {% else %}
                 <a href="/auth/login">Login</a>
             {% endif %}
-            <a href="/milkbox/">Milkbox</a>
+
         </nav>
     </header>
 
@@ -54,34 +51,32 @@
             <a href="/milkbox/" target="_blank" class="card-image-link">
                 <img src="{{ url_for('static', filename='images/MilkCrate.png') }}" alt="MILKBOX">
             </a>
-            <div class="card-body">
-                <h3>Text Editor</h3>
-                <p>A terminal text editor with fast insert/delete.</p>
-                <ul class="tags">
-                    <li>Gap Buffer</li>
-                    <li>Doubly Linked List</li>
-                    <li>Python</li>
-                    <li>Javascript</li>
-                </ul>
-                <a href="https://github.com/Nuffe/Textbox" target="_blank">GitHub</a>
-            </div>
+        <div class="card-popup">
+            <h3>Text editor <a href="https://github.com/Nuffe/Textbox" target="_blank">GitHub</a></h3>
+            <p>Test at making my own text editor</p>
+            <ul class="tags">
+                <li>Gap Buffer</li>
+                <li>Doubly Linked List</li>
+                <li>Python</li>
+                <li>Javascript</li>
+            </ul>
+        </div>
         </div>
 
         <div class="project-card nr2">
             <a href="/home" target="_blank" class="card-image-link">
                 <img src="{{ url_for('static', filename='images/flaskSite.png') }}" alt="Flask">
             </a>
-            <div class="card-body">
-                <h3>Flask website</h3>
-                <p>Website using Flask as hub to display projects</p>
-                <ul class="tags">
-                    <li>Flask</li>
-                    <li>Nginx</li>
-                    <li>Docker</li>
-                    <li>Cloudflare</li>
-                </ul>
-                <a href="https://github.com/Nuffe/Project-2026" target="_blank">GitHub</a>
-            </div>
+        <div class="card-popup">
+            <h3>Flask website <a href="https://github.com/Nuffe/Project-2026" target="_blank">GitHub</a></h3>
+            <p>Website using Flask as hub to display projects</p>
+         <ul class="tags">
+            <li>Flask</li>
+            <li>Nginx</li>
+            <li>Docker</li>
+            <li>Cloudflare</li>
+        </ul>
+        </div>
         </div>
 </section>
     {% endblock %}

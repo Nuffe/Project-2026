@@ -63,24 +63,67 @@ body {
 }
 
 
+:root {
+  --project-1-color: #324eebcc; 
+  --project-2-color: #088704a8;
+}
+
 
 .projects {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
     gap: 24px;
-    max-width: 850px;   
+    max-width: 550px;   
     margin: 0 auto;
     padding: 20px;
-}
-
-.project-card {
-    background-color: #EAE5D9;
-    border-radius: 8px;
-    border: 1px solid #D5CEC0;          
-    overflow: hidden;             
+    height: 160px;
     box-shadow: 0 10px 0 rgba(90, 45, 214, 0.06);
     transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
+
+.project-card {
+    position: relative; 
+    background-color: #EAE5D9;
+    border-radius: 8px;
+    border: 1px solid #D5CEC0;                    
+    box-shadow: 0 10px 0 rgba(90, 45, 214, 0.06);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.card-popup {
+    position: absolute;
+    bottom: 100%;                    
+    left: 50%;
+    transform: translate(-50%, 8px); 
+    margin-bottom: 10px;            
+    width: max-content;
+    max-width: 240px;
+    background-color: #EAE5D9;
+    border: 1px solid #D5CEC0;
+    border-radius: 8px;
+    padding: 12px 16px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    visibility: hidden;        
+    transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.card-popup::after {
+    content: "";
+    position: absolute;
+    top: 100%;            /* sits at the popup's bottom edge */
+    left: 0;
+    right: 0;
+    height: 10px;         /* matches the gap */
+    /* transparent, but still catches the mouse */
+}
+
+.project-card:hover .card-popup {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);  
+    z-index: 10; 
+}
+
 
 .project-card:hover {
     transform: translateY(-6px);  
@@ -88,14 +131,22 @@ body {
 
 .nr1:hover {
     box-shadow: 0 16px 0 #324eeb45;  
-    border-color: #324eebcc; 
+    border-color: var(--project-1-color); 
     border-width: 2px;
 }
 
 .nr2:hover {
     box-shadow: 0 16px 0 #09870445;  
-    border-color: #088704a8;
+    border-color: var(--project-2-color);
     border-width: 2px;
+}
+
+.nr1 .card-popup {
+    background-color: #a6b0e4;
+}
+
+.nr2 .card-popup {
+    background-color: #b4d5b3;
 }
 
 .project-card img {
@@ -119,7 +170,7 @@ body {
 }
 
 .tags li {
-    background-color: #bbe1ef;
+    background-color: #f5f1e5;
     color: #333;
     font-size: 0.8rem;
     padding: 3px 10px;
