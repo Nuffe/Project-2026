@@ -15,14 +15,28 @@ body {
 }
 
 .nav-button {
-    background-color: #e0e0e0;
-    border: none;
-    padding: 10px 20px;
+    padding: 5px 20px;
     cursor: pointer;
     font-size: 16px;
     border-radius: 4px;
     transition: background-color 0.3s ease;
+    border: 2px solid #dcd7c6;
+    border-radius: 13px;
+    border-color: #dcd7c6;
+    background-color: #f2efe4;
+    box-shadow: 0 4px 0 rgba(90, 45, 214, 0.33);
+    margin: 8px 0 0px 0px
 }
+.nav-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 rgba(90, 45, 214, 0.33);
+}
+
+.nav-button:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 rgba(90, 45, 214, 0.33);
+}
+
 
 .project-list{
     overflow: hidden;
@@ -30,12 +44,14 @@ body {
     transition: height 0.3s ease;  
     border-top:1px solid #ccc;
     background-color: #d6d3cc;
-    box-shadow:0px 0px 3px 0px inset
+    box-shadow:0px 0px 3px 0px inset;
+    margin: 14px 0 0 0;
 }
 
 .project-list.expanded {
     height: 150px;
-    padding: 0 0 21px 0px
+    padding: 0 0 21px 0px;
+    margin:14px 0 0 0;
 }
 
 .project-list-inner {
@@ -85,6 +101,7 @@ body {
 .textblock {
     flex: 1;
     max-width: 500px;
+    font-size: 18px;
 }
 
 .photobox {
@@ -176,7 +193,7 @@ body {
 
 .project-card:hover {
     transform: translateY(-6px);  
-    box-shadow:0 16px 0  #e0e2f067;;
+    box-shadow:0 16px 0  #cec9cd;
 }
 
 .nr1:hover {
@@ -204,6 +221,7 @@ body {
     height: 160px;
     object-fit: fill;             
     display: block;
+    border-radius:6px;
 }
 
 .project-card .card-body {

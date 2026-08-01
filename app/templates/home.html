@@ -21,7 +21,7 @@
                 <a href="/admin/users">Users</a>
                 {% endif %}
             {% else %}
-                <a class="loginNav nav-button" href="/auth/login" >Login</a>
+                <button class="loginNav nav-button" onclick="window.location.href='/auth/login'">Login</button>
             {% endif %}
 
         </nav>
@@ -48,9 +48,9 @@
     {% block body %}
     <main id="main_home" class="content">
         <!-- Look into english and swedish versions-->
-        <div class="textblock box"> wmdaidiaowd aw djoaw doa ndaw audhaodhadhahw dad hawdh awd hawdja oidja wpd wmdaidiaowd aw djoaw doa ndaw audhaodhadhahw dad hawdh awd hawdja oidja wpd wmdaidiaowd aw djoaw doa ndaw audhaodhadhahw dad hawdh awd hawdja oidja wpd wmdaidiaowd aw djoaw doa ndaw audhaodhadhahw dad hawdh awd hawdja oidja wpd wmdaidiaowd aw djoaw doa ndaw audhaodhadhahw dad hawdh awd hawdja oidja wpd wmdaidiaowd aw djoaw doa ndaw audhaodhadhahw dad hawdh awd hawdja oidja wpd 
-            wmdaidiaowd aw djoaw doa ndaw audhaodhadhahw dad hawdh awd hawdja oidja wpd wmdaidiaowd aw djoaw doa ndaw audhaodhadhahw dad hawdh awd hawdja oidja wpd wmdaidiaowd aw djoaw doa ndaw audhaodhadhahw dad hawdh awd hawdja oidja wpd wmdaidiaowd aw djoaw doa ndaw audhaodhadhahw dad hawdh awd hawdja oidja wpd 
-            wmdaidiaowd aw djoaw doa ndaw audhaodhadhahw dad hawdh awd hawdja oidja wpd wmdaidiaowd aw djoaw doa ndaw audhaodhadhahw dad hawdh awd hawdja oidja wpd 
+        <div class="textblock box">
+          <div> Hello, my name is Carl. I am a recently graduated software developer(sidenote button, open window with dates of graduate and schoolanem) who this fall just finished an extra semester in South Korea (other sidenot button, korean school) and now looking for the next step. </div>
+          <div> Beeing 33 years old, computer science was not my first career path, after highschool i worked as an assistant nurse and later after a vocation education worked as a sterile processing technician. But after a few years i have now taken the chance to follow my interest for software and computer science. </div>
         </div>
         <div class="photobox box">
             <img src="{{ url_for('static', filename='images/headshot-placeholder.png') }}"
