@@ -4,30 +4,44 @@
     {% block head %}
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script 
-        src="{{ url_for('static', filename='script.js') }}">
-    </script>
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 
-    <link rel="stylesheet" href="static/style.css">
-    
-    <title>{% block title%} 🏠 <-- you are here {% endblock %}</title> 
+    <title>{% block title%} 🏠 -- you are here {% endblock %}</title> 
     {% endblock %}
 </head>
 <body>
     <header class="header">
         <nav class="nav">            
-             <button> Projects</button>
+             <button id="nav-buttonID" class="nav-button"> Projects </button>
             {% if current_user.is_authenticated %}
-                <a href="/auth/logout">Logout</a>
+                <a href="/auth/logout" class="nav-button">Logout</a>
                 {% if current_user.role == "Admin" %}
                 <a href="/admin/register">Register</a>
                 <a href="/admin/users">Users</a>
                 {% endif %}
             {% else %}
-                <a href="/auth/login">Login</a>
+                <a class="loginNav nav-button" href="/auth/login" >Login</a>
             {% endif %}
 
         </nav>
+        <div id="project-list" class="project-list"> 
+            <div class="project-list-inner">
+                <a class="project-card">
+                    <span class="project-card-top">
+                        <image src="{{ url_for('static', filename='images/milkcrate-2.png') }}" alt="MILKBOX">
+                    </span>
+                    <span class="project-card-bottom">MilkCrate</span>
+                </a>
+                <a class="project-card">
+                     <span class="project-card-top">
+                        <image src="{{ url_for('static', filename='images/flaskSite.png') }}" alt="flasksite">
+                    </span>
+                    <span class="project-card-bottom">Flasksite</span>
+                </a>
+                </a>
+            </div>
+        </div>
     </header>
 
 
