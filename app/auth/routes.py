@@ -35,7 +35,7 @@ def login():
                 print("login success")
             else:
                 print("login fail")
-            return redirect(url_for("misc.inside"))
+            return redirect(url_for("misc.home"))
         
         print("Wong password")
         return redirect(url_for("auth.login"))   
