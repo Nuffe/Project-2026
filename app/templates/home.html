@@ -15,10 +15,10 @@
         <nav class="nav">            
              <button id="nav-buttonID" class="nav-button"> Projects </button>
             {% if current_user.is_authenticated %}
-                <a href="/auth/logout" class="nav-button">Logout</a>
+                <button class="logoutNav nav-button" onclick="window.location.href='/auth/logout'">Logout</button>
                 {% if current_user.role == "Admin" %}
-                <a href="/admin/register">Register</a>
-                <a href="/admin/users">Users</a>
+                <button class="registerNav nav-button" onclick="window.location.href='/admin/register'">Register</button>
+                <button class="usersNav nav-button" onclick="window.location.href='/admin/users'">Users</button>
                 {% endif %}
             {% else %}
                 <button class="loginNav nav-button" onclick="window.location.href='/auth/login'">Login</button>
@@ -27,19 +27,46 @@
         </nav>
         <div id="project-list" class="project-list"> 
             <div class="project-list-inner">
-                <a class="project-card">
+
+                <div class="project-card"  > 
                     <span class="project-card-top">
-                        <image src="{{ url_for('static', filename='images/milkcrate-2.png') }}" alt="MILKBOX">
+                        <a class="card-link" href="/milkbox/" target="_blank">
+                            <image src="{{ url_for('static', filename='images/milkcrate-2.png') }}" alt="MILKBOX">  
+                        </a>
                     </span>
-                    <span class="project-card-bottom">MilkCrate</span>
-                </a>
-                <a class="project-card">
+                    <span class="project-card-bottom">MilkCrate</span>  
+                    
+                    <div class="card-popup-nav pop-1">
+                        <h3>Text editor <a href="https://github.com/Nuffe/Textbox" target="_blank">GitHub</a></h3>
+                        <p>Test at making my own text editor</p>
+                        <ul class="tags">
+                            <li>Gap Buffer</li>
+                            <li>Doubly Linked List</li>
+                            <li>Python</li>
+                            <li>Javascript</li>
+                        </ul>
+                    </div> 
+                </div>
+
+                <div class="project-card">
                      <span class="project-card-top">
-                        <image src="{{ url_for('static', filename='images/flaskSite.png') }}" alt="flasksite">
+
+                        <a class="card-link" href="/" target="_blank">
+                            <image src="{{ url_for('static', filename='images/flaskSite.png') }}" alt="flasksite">
+                        </a>
                     </span>
                     <span class="project-card-bottom">Flasksite</span>
-                </a>
-                </a>
+                    <div class="card-popup-nav pop-2">
+                        <h3>Flask website <a href="https://github.com/Nuffe/Project-2026" target="_blank">GitHub</a></h3>
+                        <p>Website using Flask as hub to display projects</p>
+                        <ul class="tags">
+                            <li>Flask</li>
+                            <li>Nginx</li>
+                            <li>Docker</li>
+                            <li>Cloudflare</li>
+                        </ul>
+                    </div> 
+                </div>
             </div>
         </div>
     </header>
@@ -49,16 +76,47 @@
     <main id="main_home" class="content">
         <!-- Look into english and swedish versions-->
         <div class="textblock box">
-          <div> Hello, my name is Carl. I am a recently graduated software developer(sidenote button, open window with dates of graduate and schoolanem) who this fall just finished an extra semester in South Korea (other sidenot button, korean school) and now looking for the next step. </div>
-          <div> Beeing 33 years old, computer science was not my first career path, after highschool i worked as an assistant nurse and later after a vocation education worked as a sterile processing technician. But after a few years i have now taken the chance to follow my interest for software and computer science. </div>
+          <div class="text"> Hello, my name is <span class="textPopup" data-text="name">Carl.</span> I am a recently <span class="textPopup" data-text="graduated"> graduated </span>software developer who this fall just finished an extra semester in South Korea (other sidenot button, korean school) and now looking for the next step. </div>
+          <div class="text"> Beeing 33 years old, computer science was not my first career path, after highschool i worked as an assistant nurse (where) and later after a vocation education worked as a sterile processing technician (explain what it is). But after a few years i have now taken the chance to follow my interest for software and computer science. </div>
         </div>
         <div class="photobox box">
             <img src="{{ url_for('static', filename='images/headshot-placeholder.png') }}"
                 width="200" height="200" alt="Image">
+            <div class="photo-links">
+
+                <button class="link linkbutton">
+                    <a href="https://github.com/Nuffe"  target="_blank" class="social-link">
+                        <svg class="svg" role="img" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-label="GitHub">
+                            <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222 0 1.606-.014 2.898-.014 3.293 0 .322.216.694.825.576C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+                        </svg>
+                     </a>
+                </button>
+
+                <button class="link linkbutton">
+                    <a href="https://www.linkedin.com/in/carl-paulsson-165aa6300/" target="_blank" class="social-link">
+                        <svg  class="svg" role="img" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-label="LinkedIn">
+                        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0h.002z"/>
+                        </svg>
+                     </a>
+                </button>
+
+                <button class="link linkbutton mailbutton social-link" >
+                    <svg class="svg" role="img" viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-label="Email">
+                    <rect x="2.5" y="5" width="19" height="14" rx="2.5"/>
+                    <path d="M3 7L10.9 12.27C11.57 12.71 12.43 12.71 13.1 12.27L21 7"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="mail-popup">
+                    <a class="email-popup" href="mailto:Carl.j.paulsson@hotmail.com">Carl.j.paulsson@hotmail.com</a>
+            </div>
         </div>
+
+    <div class="textpopup-box name" ></div>
+    <div class="textpopup-box graduated" ></div>
     </main>
 
-
+<!-- projects sectiom, but probebly better under projects button in nav
 <section class="projects">
 
         <div class="project-card nr1">
@@ -83,16 +141,17 @@
             </a>
         <div class="card-popup">
             <h3>Flask website <a href="https://github.com/Nuffe/Project-2026" target="_blank">GitHub</a></h3>
-            <p>Website using Flask as hub to display projects</p>
-         <ul class="tags">
-            <li>Flask</li>
-            <li>Nginx</li>
-            <li>Docker</li>
-            <li>Cloudflare</li>
-        </ul>
+                <p>Website using Flask as hub to display projects</p>
+            <ul class="tags">
+                <li>Flask</li>
+                <li>Nginx</li>
+                <li>Docker</li>
+                <li>Cloudflare</li>
+            </ul>
         </div>
         </div>
 </section>
+--> 
     {% endblock %}
 </body>
 </html>

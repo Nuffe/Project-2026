@@ -4,6 +4,7 @@ body {
     line-height: 1.75;
     background-color: #f5f1e5;
     margin: 0;
+    -webkit-font-smoothing: antialiased;
 }
 
 .header {
@@ -37,11 +38,10 @@ body {
     box-shadow: 0 2px 0 rgba(90, 45, 214, 0.33);
 }
 
-
-.project-list{
+.project-list {
     overflow: hidden;
     height: 0px;
-    transition: height 0.3s ease;  
+    transition: height 0.3s ease;
     border-top:1px solid #ccc;
     background-color: #d6d3cc;
     box-shadow:0px 0px 3px 0px inset;
@@ -78,6 +78,52 @@ body {
     height: 104px;
 }
 
+.card-popup-nav{
+    position: absolute;
+    top:40%;
+    left: 20%;
+    transform: translate(-50%, 8px);
+    margin-bottom: 10px;
+    width: max-content;
+    max-width: 220px;
+    background-color: #EAE5D9;
+    border: 1px solid #D5CEC0;
+    border-radius: 8px;
+    padding: 12px 16px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    visibility: hidden;
+    transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+
+.pop-1{
+    background-color: #ccd3e7;
+}
+
+.pop-2{
+    background-color: #d5e5cf;
+}
+
+.card-popup-nav h3{
+    margin: 0 0 0 0;
+}
+.card-popup-nav p{
+    margin: 0 0 0 0;
+}
+
+.card-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+}
+
+.project-card:hover .card-popup-nav {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+    z-index: 10;
+}
+
 
 .box {
     flex: 1;
@@ -95,13 +141,17 @@ body {
     max-width: 850px;
     margin: 0 auto;
     padding: 60px 20px 0px 0px;
-    min-height: 500px;
+    min-height: 400px;
 }
 
 .textblock {
     flex: 1;
     max-width: 500px;
     font-size: 18px;
+}
+
+.text{
+    margin:0 0 20px 0;
 }
 
 .photobox {
@@ -143,7 +193,6 @@ body {
     margin: 0 auto;
     padding: 20px;
     height: 160px;
-    box-shadow: 0 10px 0 rgba(90, 45, 214, 0.06);
     transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
@@ -190,12 +239,13 @@ body {
     z-index: 10; 
 }
 
-
 .project-card:hover {
     transform: translateY(-6px);  
     box-shadow:0 16px 0  #cec9cd;
 }
-
+.project-list.expanded:hover {
+    overflow: visible;
+}
 .nr1:hover {
     box-shadow: 0 16px 0 #324eeb45;  
     border-color: var(--project-1-color); 
@@ -244,4 +294,73 @@ body {
     padding: 3px 10px;
     border-radius: 12px;      
     white-space: nowrap;     
+}
+
+
+.loginBox{
+    margin:114px 40% 0px 40%
+}
+
+.link{
+    margin:0px 0px 0px 23px;
+    text-decoration: none;
+}
+
+.photo-links {
+    border-radius: 3px;
+    background-color: #c2b0df;
+
+}
+
+#loginPassword{
+    margin:0 0 0 5px;
+}
+
+.linkbutton{
+    padding: 7px 0px 0px 8px;
+    text-decoration: none;
+    background-color: #c2b0df;
+    border:none;
+}
+
+.cv-container {
+  display: flex;
+  gap: 8px;
+}
+
+.mail-popup{
+    display: none;
+}
+
+.email-popup{
+    font-size: 15px;
+    text-decoration: none;
+
+}
+
+
+.svg:hover{
+    color: #ec0606;
+}
+
+.mailbutton:active {
+  color: #d71a1a;
+}
+
+.textpopup-box{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #f5f1e5;
+    border: 1px solid #dcd7c6;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    display: none; 
+}
+
+.textpopup-box.show {
+  display: block;
 }
