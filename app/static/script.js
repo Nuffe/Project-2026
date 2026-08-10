@@ -35,8 +35,8 @@ textPopupDiv.forEach((div) => {
         }
         });
 
-        textPopupDiv.style.top = (rect.bottom + 20) + "px";
-        textPopupDiv.style.left = rect.left + "px";
+        textPopupDiv.style.top = (e.clientY + 50) + "px";
+        textPopupDiv.style.left = (e.clientX) + "px";
     });
 });
 

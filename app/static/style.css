@@ -347,13 +347,17 @@ body {
   color: #d71a1a;
 }
 
+.textPopup {
+    color: #764db6;
+    cursor: pointer;
+}
+
 .textpopup-box{
     position: absolute;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    background-color: #f5f1e5;
-    border: 1px solid #dcd7c6;
+    background-color: #dcd6e5;
     border-radius: 8px;
     padding: 20px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);

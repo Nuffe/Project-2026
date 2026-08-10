@@ -76,8 +76,9 @@
     <main id="main_home" class="content">
         <!-- Look into english and swedish versions-->
         <div class="textblock box">
-          <div class="text"> Hello, my name is <span class="textPopup" data-text="name">Carl.</span> I am a recently <span class="textPopup" data-text="graduated"> graduated </span>software developer who this fall just finished an extra semester in South Korea (other sidenot button, korean school) and now looking for the next step. </div>
-          <div class="text"> Beeing 33 years old, computer science was not my first career path, after highschool i worked as an assistant nurse (where) and later after a vocation education worked as a sterile processing technician (explain what it is). But after a few years i have now taken the chance to follow my interest for software and computer science. </div>
+          <div class="text"> Hello, my name is <span class="textPopup" data-text="name">Carl.</span> I am a recent software developer <span class="textPopup" data-text="graduated"> graduate </span> who this fall just finished an extra semester in <span class="textPopup" data-text="korea">South Korea</span> and now looking for the next step. </div>
+          <div class="text"> I would say that through my studies i have felt that working with backend systems and planing how systems interact is the parts i found most interesting. Figuring out what parts the system require, how they should communicate and what other requirements they have.</div>
+          <div class="text"> Beeing 33 years old, computer science was not my first career path, after highschool i worked as an <span class="textPopup" data-text="nurse">assistant nurse </span> and later after a vocation education worked as a <span class="textPopup" data-text="sterile">sterile processing technician</span>. But after a few years i have now taken the chance to follow my interest for software and computer science. </div>
         </div>
         <div class="photobox box">
             <img src="{{ url_for('static', filename='images/headshot-placeholder.png') }}"
@@ -112,11 +113,15 @@
             </div>
         </div>
 
-    <div class="textpopup-box name" ></div>
-    <div class="textpopup-box graduated" ></div>
+    <div class="textpopup-box name" >Currently somewhere in Lidköping</div>
+    <div class="textpopup-box graduated" >Computer Science – Specialization in Systems Development, University of Skövde</div>
+    <div class="textpopup-box korea" >Sookmyung Univsersity, Seoul</div>
+    <div class="textpopup-box nurse" >Hospital of Lidköping</div>
+    <div class="textpopup-box sterile" >Takes care of tools after surgery<br>
+                                        and sterilizes them for reuse</div>
     </main>
 
-<!-- projects sectiom, but probebly better under projects button in nav
+<!-- projects sectiom, but probebly better under projects button in nav 
 <section class="projects">
 
         <div class="project-card nr1">
