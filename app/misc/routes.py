@@ -21,6 +21,10 @@ def hello_world():
     print("hello WORLD")
     return "<p> Hello world!</p>" + display
 
+@bp.route("/filesearch")
+def file_search():
+    return render_template("file_search.html")
+
 
 @bp.route("/home")
 def home():
