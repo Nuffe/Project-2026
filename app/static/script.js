@@ -12,9 +12,12 @@ btn.addEventListener("click", () => {
 
 const mailbutton = document.querySelector(".mailbutton");
 const mailpopup = document.querySelector(".mail-popup");
-mailbutton.addEventListener("click", () => {
+if(mailbutton){
+    mailbutton.addEventListener("click", () => {
     mailpopup.classList.toggle("mail-popup");
 });
+}
+
 
 
 const textPopupDiv = document.querySelectorAll(".textPopup");
@@ -39,4 +42,65 @@ textPopupDiv.forEach((div) => {
         textPopupDiv.style.left = (e.clientX) + "px";
     });
 });
+
+
+//// API fetch ////
+
+const fetchbutton = document.getElementById("fetch_get")
+const fetch_text = document.getElementById("fetch_result")
+
+async function getData() {
+    const param = new URLSearchParams({text: "Carl", age: 33});
+    const url = `http://localhost:8000/?${param}`;
+
+
+    try {
+        const response = await fetch(url, {
+            method:"GET"
+        });
+        if (!response.ok) {
+        throw new Error(`Response status: ${response.status}`);
+        }
+
+        const result = await response.json();
+        fetch_text.innerHTML = result.message
+        console.log(result);
+    } catch (error) {
+        console.error(error.message);
+    }
+}
+fetchbutton.addEventListener("click", getData);
+
+
+
+const postButton = document.getElementById("fetch_post")
+const fetch_post_text = document.getElementById("fetch_post_result")
+
+async function sendData() {
+    const url = "http://localhost:8000/request";
+    try {
+    const response = await fetch(url, {
+        method:"POST",
+         headers: {
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify({    
+            "name": "Carl   ",
+            "description": "TEST request",
+        }),
+    });
+
+    if (!response.ok) {
+      throw new Error(`Response status: ${response.status}`);
+    }
+
+    const result = await response.json();
+    fetch_text.innerHTML = result.message
+    console.log(result);
+  } catch (error) {
+    console.error(error.message);
+  }
+}
+
+postButton.addEventListener("click", sendData)
 
