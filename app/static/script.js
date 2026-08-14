@@ -50,6 +50,7 @@ const fetchbutton = document.getElementById("fetch_get")
 const fetch_text = document.getElementById("fetch_result")
 
 async function getData() {
+    console.log("GETDATA")
     const param = new URLSearchParams({text: "Carl", age: 33});
     const url = `http://localhost:8000/?${param}`;
 
@@ -101,6 +102,35 @@ async function sendData() {
     console.error(error.message);
   }
 }
-
 postButton.addEventListener("click", sendData)
+
+
+const file_form = document.getElementById("upload-form")
+const input = document.getElementById("file_input")
+
+
+async function send_file(event) {
+    event.preventDefault()
+    var data = new FormData()
+    data.append("file", input.files[0])
+    const url = "http://localhost:8000/uploadfile";
+    try{
+        const response = await fetch(url, {
+            method: "POST",
+            body: data
+        })
+
+        if (!response.ok) {
+            throw new Error(`Response status: ${response.status}`);
+        }
+        const result = await response.json();
+        fetch_text.innerHTML = result.message
+        console.log("RESULT:", result);
+
+    } catch (error) {
+        console.error(error.message)
+    }
+}
+
+file_form.addEventListener("submit", send_file)
 
