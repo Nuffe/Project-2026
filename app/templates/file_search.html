@@ -10,9 +10,39 @@
     <form id="upload-form">
         <div>
             <label>Select file to upload</label>
-            <input id="file_input" type="file">
+            <input  type="file" id="file_input" type="file" multiple>
         </div>
         <button type="submit">Send</button>
     </form>
+
+
+    <div id="file-search"> 
+        <div id="file-list">
+            <dic id="file-head">
+                <p>Files</p>
+            </dic>
+            <div id="file-drop">
+
+            </div>
+            <div id="file-list">
+                <ul id="file-list-ul"></ul>
+            </div>
+
+        </div>
+        <div id="file-search-box">
+            <input type="text" id="search-input" placeholder="Search a word...">
+            <button id="search-button">Search</button>
+        </div>
+        <div id ="file-search-results">
+            <div id="results-head">
+                <p>Ranked results</p>
+            </div>
+            <div id="results-list">
+                <ul id="results-list-ul"></ul>
+            </div>
+
+        </div>
+    </div>
+    
 {% endblock %}
 

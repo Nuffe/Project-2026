@@ -1,5 +1,6 @@
 
 
+
 const btn = document.getElementById("nav-buttonID");
 console.log("button", btn)
 const box = document.getElementById("project-list");
@@ -50,7 +51,6 @@ const fetchbutton = document.getElementById("fetch_get")
 const fetch_text = document.getElementById("fetch_result")
 
 async function getData() {
-    console.log("GETDATA")
     const param = new URLSearchParams({text: "Carl", age: 33});
     const url = `http://localhost:8000/?${param}`;
 
@@ -110,14 +110,18 @@ const input = document.getElementById("file_input")
 
 
 async function send_file(event) {
-    event.preventDefault()
-    var data = new FormData()
-    data.append("file", input.files[0])
+    event.preventDefault();
+    const input_files = input.files;
+    const form_data = new FormData() //Why form data?
+    for (const file of input_files){
+        form_data.append("files", file)
+    }
+
     const url = "http://localhost:8000/uploadfile";
     try{
         const response = await fetch(url, {
             method: "POST",
-            body: data
+            body: form_data
         })
 
         if (!response.ok) {
@@ -126,6 +130,7 @@ async function send_file(event) {
         const result = await response.json();
         fetch_text.innerHTML = result.message
         console.log("RESULT:", result);
+        sessionStorage.setItem("fileSearch_id", result["Session iD"] )
 
     } catch (error) {
         console.error(error.message)
