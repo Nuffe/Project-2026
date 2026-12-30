@@ -67,21 +67,40 @@
                         </ul>
                     </div> 
                 </div>
-                 <div class="project-card"  > 
+                <div class="project-card"  >
                     <span class="project-card-top">
-                        <a class="card-link" href="/filesearch" target="_blank">
-                            <image src="{{ url_for('static', filename='images/construction.png') }}" alt="filesearch">  
+                        <a class="card-link" href="/photos" target="_blank">
+                            <image src="{{ url_for('static', filename='images/Korea-travel.jpg') }}" alt="gallery">
                         </a>
                     </span>
-                    <span class="project-card-bottom">Document search</span>  
-                    
-                    <div class="card-popup-nav pop-1">
+                    <span class="project-card-bottom">Gallery</span>
+
+                    <div class="card-popup-nav pop-3">
+                        <h3>Photo gallery</h3>
+                        <p>Photos from my student exchange</p>
+                        <ul class="tags">
+                            <li>Nginx</li>
+                            <li>Pillow</li>
+                        </ul>
+                    </div>
+                </div>
+                 <div class="project-card"  >
+                    <span class="project-card-top">
+                        <a class="card-link" href="/filesearch" target="_blank">
+                            <image src="{{ url_for('static', filename='images/construction.png') }}" alt="filesearch">
+                        </a>
+                    </span>
+                    <span class="project-card-bottom">Document search</span>
+
+                    <div class="card-popup-nav pop-4">
                         <h3>Document search <a href="https://github.com/Nuffe/document-search" target="_blank">GitHub</a></h3>
                         <p>Search engine for documents</p>
                         <ul class="tags">
-
+                            <li>FastAPI</li>
+                            <li>BM25 Ranking</li>
+                            <li>Python</li>
                         </ul>
-                    </div> 
+                    </div>
                 </div>
             </div>
         </div>
