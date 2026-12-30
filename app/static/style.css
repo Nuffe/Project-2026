@@ -11,8 +11,8 @@ body {
     border-bottom: 1px solid #ccc;
 }
 
-.nav { 
-    max-width: 500px;
+.nav {
+    max-width: 640px;
     margin: 0 auto;
 }
 
@@ -50,16 +50,17 @@ body {
 }
 
 .project-list.expanded {
-  height: 150px;
+  height: 170px;
   padding-bottom: 21px;
 }
 
 .project-list-inner {
   height: 100%;
-  max-width: 500px;   
-  margin: 0 auto;     
+  max-width: 650px;
+  margin: 0 auto;
   display: flex;
-  gap: 20px;        
+  align-items: flex-start;
+  gap: 20px;
   padding: 11px 16px 0;
 }
 
@@ -76,9 +77,14 @@ body {
 .project-card-top img {
     width: 100%;
     border-radius: 8px;
-    object-fit: fill;
+    object-fit: cover;
     display: block;
-    height: 104px;
+    height: 120px;
+}
+
+.project-card-bottom {
+    display: block;
+    text-align: center;
 }
 
 .card-popup-nav{
@@ -105,6 +111,14 @@ body {
 
 .pop-2{
     background-color: #d5e5cf;
+}
+
+.pop-3{
+    background-color: #fab7b7;
+}
+
+.pop-4{
+    background-color: #d2c7e2;
 }
 
 .card-popup-nav h3{

@@ -112,7 +112,7 @@ const input = document.getElementById("file_input")
 async function send_file(event) {
     event.preventDefault();
     const input_files = input.files;
-    const form_data = new FormData() //Why form data?
+    const form_data = new FormData()
     for (const file of input_files){
         form_data.append("files", file)
     }
